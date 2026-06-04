@@ -21,6 +21,10 @@ const categories = [
     title: "Observability",
     skills: ["OpenTelemetry", "Grafana", "Tempo", "Prometheus", "CloudWatch"],
   },
+  {
+    title: "Frontend & UX",
+    skills: ["React 18", "TypeScript", "Vite", "Tailwind", "shadcn/ui", "Framer Motion", "TanStack Query", "PWA", "Cloudflare Pages"],
+  },
 ];
 
 const Skills = () => (

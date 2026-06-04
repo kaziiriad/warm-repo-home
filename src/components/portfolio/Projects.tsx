@@ -156,10 +156,10 @@ interface Project {
 
 const projects: Project[] = [
   {
-    name: "Scalable URL Shortener",
+    name: "Snipl — Scalable URL Shortener",
     complexity: "High",
-    desc: "Polyglot microservice architecture with Go redirect service achieving sub-1ms latency (83% reduction from Python baseline). Features comprehensive observability stack (OpenTelemetry, Tempo, Loki, Grafana), circuit breaker fault tolerance, intelligent key pre-population with Celery workers, and PgBouncer connection pooling (53% overhead reduction). Production deployment on K3s/AWS.",
-    tech: ["Go", "FastAPI", "Chi", "Redis", "PostgreSQL", "MongoDB", "OpenTelemetry", "Tempo", "Loki", "K3s", "Pulumi"],
+    desc: "Full-stack URL shortener with polyglot backend and React 18 frontend. Go (Chi) redirect service achieves sub-1ms latency (vs 5-7ms Python) with a three-state circuit breaker. Two-layer frontend: React Router 6 owns shareable URLs while a ViewContext drives in-page glide transitions + a modal-style panel for legal/feedback content. Redis sliding-window rate limiter (Nginx 30r/m + App 10r/m), cache-aside (Redis + MongoDB), PgBouncer (53% overhead reduction), intelligent key pre-population via Celery. Full observability: OpenTelemetry → Tempo + Loki + Grafana. Deployed to Render (backend) + Cloudflare Pages (frontend) with branch-based previews.",
+    tech: ["Go", "Chi", "FastAPI", "Celery", "React 18", "Vite", "TypeScript", "Framer Motion", "shadcn/ui", "TanStack Query", "Redis", "PostgreSQL", "MongoDB", "OpenTelemetry", "Tempo", "Loki", "Grafana", "PgBouncer", "Cloudflare Pages", "Render"],
     github: "https://github.com/kaziiriad/url-shortener-scalable",
   },
   {

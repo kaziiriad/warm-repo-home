@@ -80,9 +80,9 @@ const About = () => {
               <div className="flex items-start gap-3">
                 <Zap className="w-5 h-5 text-secondary shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-medium text-sm">URL Shortener</p>
+                  <p className="font-medium text-sm">URL Shortener (Snipl)</p>
                   <p className="text-xs text-muted-foreground">
-                    Polyglot microservices with sub-1ms redirects
+                    Polyglot stack: sub-1ms Go redirects + React 18 PWA on Cloudflare
                   </p>
                 </div>
               </div>

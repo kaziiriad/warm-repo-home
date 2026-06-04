@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Server, Zap, GitBranch, Network, PenTool } from "lucide-react";
+import { Server, Zap, GitBranch, Network, PenTool, Layout } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
 const items = [
@@ -11,7 +11,7 @@ const items = [
   {
     icon: Zap,
     title: "Performance Engineering",
-    desc: "Optimized systems achieving sub-10ms response times with 1K+ concurrent users",
+    desc: "Optimized systems achieving sub-1ms response times with 1K+ concurrent users",
   },
   {
     icon: GitBranch,
@@ -28,6 +28,11 @@ const items = [
     title: "Technical Writing",
     desc: "Published articles explaining complex architectures in simple words",
   },
+  {
+    icon: Layout,
+    title: "Production Frontend",
+    desc: "React 18 + Vite + PWA on Cloudflare Pages, two-layer navigation with motion + a11y",
+  },
 ];
 
 const container = {
@@ -42,7 +47,7 @@ const item = {
 
 const Differentiators = () => {
   return (
-    <section id="about" className="py-24">
+    <section id="differentiators" className="py-24">
       <div className="section-container">
         <motion.h2
           initial={{ opacity: 0 }}
