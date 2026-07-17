@@ -1,52 +1,156 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { Mail, Phone, Linkedin, BookOpen, Youtube } from "lucide-react";
+import { ArrowUpRight, Clock, Languages, Mail, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import SectionHeading from "@/components/section-heading";
+import AnimatedSection from "@/components/animated-section";
+import { social } from "@/content/site";
 
-const links = [
-  { icon: Mail, label: "kaziiriad@gmail.com", href: "mailto:kaziiriad@gmail.com" },
-  { icon: Phone, label: "+880 1683152495", href: "tel:+8801683152495" },
-  { icon: Linkedin, label: "Sultan Mahmud", href: "https://www.linkedin.com/in/sultan-mahmud-b25b25130/" },
-  { icon: BookOpen, label: "Medium", href: "https://medium.com/@kazisultanmahmud" },
-  // { icon: Youtube, label: "I.T. Darshonik", href: "https://youtube.com/@itdarshonik" },
+const iconMap = {
+  email: Mail,
+  github: ArrowUpRight,
+  linkedin: ArrowUpRight,
+  medium: ArrowUpRight,
+  youtube: ArrowUpRight,
+  website: ArrowUpRight,
+} as const;
+
+type MetaRow = {
+  label: string;
+  value: React.ReactNode;
+  icon: LucideIcon;
+};
+
+const metaRows: MetaRow[] = [
+  {
+    label: "timezone",
+    value: (
+      <>
+        GMT+6 · base 09:00–17:00
+        <span className="block text-muted-foreground">
+          flexible shift for cross-region overlap
+        </span>
+      </>
+    ),
+    icon: Clock,
+  },
+  {
+    label: "overlap",
+    value: (
+      <>
+        EU + UK — ~4h
+        <span className="block text-muted-foreground">
+          US — async-first; ~1–2h on overlap days
+        </span>
+      </>
+    ),
+    icon: ArrowUpRight,
+  },
+  {
+    label: "comms",
+    value: (
+      <>
+        Async-first
+        <span className="block text-muted-foreground">
+          Loom · written RFCs · EOD standups · GitHub PRs as the source of truth
+        </span>
+      </>
+    ),
+    icon: Languages,
+  },
+  {
+    label: "languages",
+    value: (
+      <>
+        English (working) · Bangla (native)
+      </>
+    ),
+    icon: Languages,
+  },
 ];
 
-const Contact = React.forwardRef<HTMLElement>((_, ref) => (
-  <section id="contact" className="py-24" ref={ref}>
+const Contact = () => (
+  <section
+    id="contact"
+    aria-labelledby="contact-heading"
+    className="py-24 bg-section-alt"
+  >
     <div className="section-container">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="max-w-xl mx-auto text-center"
-      >
-        <h2 className="text-3xl font-bold mb-4">
-          Let's <span className="text-gradient-purple">Connect</span>
-        </h2>
-        <p className="text-muted-foreground mb-8">
-          Looking for a backend engineer who can design scalable distributed systems, automate infrastructure from scratch, and write clean, testable code? Let's build something amazing together.
-        </p>
+      <SectionHeading
+        id="contact-heading"
+        eyebrow="$ ssh sultan@remote"
+        title="Looking for an engineer who can"
+        highlight="own infra end-to-end?"
+        description="Worldwide remote · Available for Backend / DevOps / Platform roles · Long-term contracts and full-time engagements welcome."
+      />
 
-        <div className="flex flex-col gap-3 items-center">
-          {links.map((l) => (
-            <Button
-              key={l.label}
-              asChild
-              variant="outline"
-              className="w-full max-w-sm justify-start glow-border hover:bg-primary/10"
-            >
-              <a href={l.href} target="_blank" rel="noopener noreferrer">
-                <l.icon className="w-4 h-4 mr-3 text-primary" />
-                {l.label}
-              </a>
-            </Button>
-          ))}
+      <AnimatedSection className="mx-auto max-w-2xl">
+        <div className="rounded-lg border border-border bg-card p-6 shadow-card">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary mb-4">
+            $ cat contact.json
+          </p>
+          <dl className="divide-y divide-border">
+            {social.map(({ label, href, kind }) => {
+              const Icon = iconMap[kind];
+              return (
+                <div
+                  key={href}
+                  className="flex items-center justify-between gap-3 py-3"
+                >
+                  <dt className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                    {kind}
+                  </dt>
+                  <dd className="flex items-center gap-2 min-w-0">
+                    <a
+                      href={href}
+                      target={kind === "email" ? undefined : "_blank"}
+                      rel={kind === "email" ? undefined : "noopener noreferrer"}
+                      className="truncate font-mono text-sm text-foreground hover:text-primary transition-colors"
+                    >
+                      {label}
+                    </a>
+                    <a
+                      href={href}
+                      target={kind === "email" ? undefined : "_blank"}
+                      rel={kind === "email" ? undefined : "noopener noreferrer"}
+                      className="text-muted-foreground hover:text-primary transition-colors"
+                      aria-label={`Open ${label}`}
+                    >
+                      <Icon className="h-3.5 w-3.5" aria-hidden />
+                    </a>
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary mt-6 mb-3">
+            $ cat working-preferences.json
+          </p>
+          <dl className="divide-y divide-border rounded-md border border-border bg-background/40">
+            {metaRows.map(({ label, value, icon: Icon }) => (
+              <div
+                key={label}
+                className="flex items-start justify-between gap-4 px-4 py-3"
+              >
+                <dt className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground shrink-0">
+                  <Icon className="h-3.5 w-3.5 text-primary" aria-hidden />
+                  {label}
+                </dt>
+                <dd className="font-mono text-sm text-foreground text-right">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <Button asChild size="lg" className="mt-6 w-full font-mono shadow-glow">
+            <a href="mailto:kaziiriad@gmail.com">
+              <Mail aria-hidden /> Start a conversation
+            </a>
+          </Button>
         </div>
-      </motion.div>
+      </AnimatedSection>
     </div>
   </section>
-));
-
-Contact.displayName = "Contact";
+);
 
 export default Contact;

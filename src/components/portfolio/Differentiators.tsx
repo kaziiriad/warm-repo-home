@@ -1,85 +1,79 @@
-import { motion } from "framer-motion";
-import { Server, Zap, GitBranch, Network, PenTool, Layout } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import {
+  GitBranch,
+  Layout,
+  Network,
+  PenTool,
+  Server,
+  Zap,
+} from "lucide-react";
+import AnimatedSection from "@/components/animated-section";
+import SectionHeading from "@/components/section-heading";
 
 const items = [
   {
     icon: Server,
-    title: "IaC Expert",
-    desc: "Automated AWS deployments managing 11+ EC2 instances with Pulumi & Ansible",
+    title: "Infrastructure as Code",
+    desc: "Multi-AZ AWS with Pulumi + Ansible — automated, reproducible, rollback-safe.",
   },
   {
     icon: Zap,
-    title: "Performance Engineering",
-    desc: "Optimized systems achieving sub-1ms response times with 1K+ concurrent users",
+    title: "Performance engineering",
+    desc: "Sub-millisecond Go services, 1,000+ RPS, 99.82% cache hit in production.",
   },
   {
     icon: GitBranch,
-    title: "DevOps Automation",
-    desc: "Zero-touch deployments with CI/CD, containerization, and orchestration",
+    title: "DevOps automation",
+    desc: "CI/CD + containerization + orchestration. Commit-to-production pipelines.",
   },
   {
     icon: Network,
-    title: "Distributed Systems",
-    desc: "Fault-tolerant architectures with auto-scaling, load balancing, and HA",
+    title: "Distributed systems",
+    desc: "Fault-tolerant architectures with autoscaling, load balancing, and HA.",
   },
   {
     icon: PenTool,
-    title: "Technical Writing",
-    desc: "Published articles explaining complex architectures in simple words",
+    title: "Technical writing",
+    desc: "Published articles explaining complex architectures in plain language.",
   },
   {
     icon: Layout,
-    title: "Production Frontend",
-    desc: "React 18 + Vite + PWA on Cloudflare Pages, two-layer navigation with motion + a11y",
+    title: "Production frontend",
+    desc: "React 18 + Vite + shadcn/ui on Cloudflare Pages — accessible, fast, observable.",
   },
 ];
 
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1 } },
-};
+const Differentiators = () => (
+  <section
+    id="differentiators"
+    aria-labelledby="why-heading"
+    className="py-24 bg-section-alt"
+  >
+    <div className="section-container">
+      <SectionHeading
+        id="why-heading"
+        eyebrow="$ what sets me apart"
+        title="Operator first,"
+        highlight="not just engineer."
+        description="Every system I ship includes the operational layer: observability, rollback, and runbooks."
+      />
 
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
-
-const Differentiators = () => {
-  return (
-    <section id="differentiators" className="py-24">
-      <div className="section-container">
-        <motion.h2
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-3xl font-bold mb-12 text-center"
-        >
-          What Sets Me <span className="text-gradient-purple">Apart</span>
-        </motion.h2>
-
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          {items.map((d) => (
-            <motion.div key={d.title} variants={item}>
-              <Card className="bg-white shadow-lg hover:shadow-xl border-border h-full">
-                <CardContent className="p-6">
-                  <d.icon className="w-8 h-8 text-primary mb-4" />
-                  <h3 className="font-semibold text-lg mb-2">{d.title}</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{d.desc}</p>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </motion.div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {items.map((d, i) => (
+          <AnimatedSection key={d.title} delay={i * 0.05}>
+            <article className="relative h-full rounded-lg border border-border bg-card p-6 card-hover shadow-card">
+              <span
+                aria-hidden
+                className="absolute inset-y-4 left-0 w-0.5 bg-primary opacity-0 group-hover:opacity-100"
+              />
+              <d.icon className="h-6 w-6 text-primary mb-4" aria-hidden />
+              <h3 className="text-base font-semibold text-foreground mb-1.5">{d.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{d.desc}</p>
+            </article>
+          </AnimatedSection>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Differentiators;

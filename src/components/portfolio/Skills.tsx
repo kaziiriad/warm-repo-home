@@ -1,71 +1,76 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { skills } from "@/content/skills";
+import SectionHeading from "@/components/section-heading";
+import { cn } from "@/lib/utils";
 
-const categories = [
-  {
-    title: "Languages & Frameworks",
-    skills: ["Python", "Go", "Chi Router", "JavaScript", "FastAPI", "Django", "Asyncio"],
-  },
-  {
-    title: "Infrastructure & DevOps",
-    skills: ["AWS", "Pulumi", "Ansible", "Docker", "Nginx", "CI/CD", "PgBouncer"],
-  },
-  {
-    title: "Distributed Systems",
-    skills: ["Celery", "RabbitMQ", "Redis", "Docker Swarm", "Kubernetes"],
-  },
-  {
-    title: "Databases",
-    skills: ["PostgreSQL", "MongoDB", "Redis"],
-  },
-  {
-    title: "Observability",
-    skills: ["OpenTelemetry", "Grafana", "Tempo", "Prometheus", "CloudWatch"],
-  },
-  {
-    title: "Frontend & UX",
-    skills: ["React 18", "TypeScript", "Vite", "Tailwind", "shadcn/ui", "Framer Motion", "TanStack Query", "PWA", "Cloudflare Pages"],
-  },
-];
+const Skills = () => {
+  const reduce = useReducedMotion();
+  const container = reduce
+    ? {}
+    : {
+        initial: "hidden",
+        whileInView: "show",
+        viewport: { once: true },
+        variants: {
+          hidden: {},
+          show: { transition: { staggerChildren: 0.06 } },
+        },
+      };
 
-const Skills = () => (
-  <section id="skills" className="py-24">
-    <div className="section-container">
-      <motion.h2
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        className="text-3xl font-bold mb-12 text-center"
-      >
-        Technical <span className="text-gradient-blue">Skills</span>
-      </motion.h2>
+  const item = reduce
+    ? {}
+    : {
+        variants: {
+          hidden: { opacity: 0, y: 12 },
+          show: { opacity: 1, y: 0, transition: { duration: 0.35 } },
+        },
+      };
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {categories.map((cat, i) => (
-          <motion.div
-            key={cat.title}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1 }}
-          >
-            <h3 className="text-sm font-semibold text-primary uppercase tracking-wider mb-4">
-              {cat.title}
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {cat.skills.map((s) => (
-                <span
-                  key={s}
-                  className="px-3 py-1.5 rounded-full text-sm bg-slate-100 dark:bg-muted border border-border text-foreground font-mono hover:border-primary/50 hover:bg-primary/10 transition-colors cursor-default shadow-sm"
-                >
-                  {s}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-        ))}
+  return (
+    <section
+      id="skills"
+      aria-labelledby="skills-heading"
+      className="py-24 bg-section-alt"
+    >
+      <div className="section-container">
+        <SectionHeading
+          id="skills-heading"
+          eyebrow="$ cat ./tech_stack"
+          title="Tools I"
+          highlight="operate."
+          description="The full surface of what I run day-to-day — language, framework, infrastructure, and observability."
+        />
+
+        <motion.div {...container} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {skills.map((group) => (
+            <motion.div
+              key={group.category}
+              {...item}
+              className="rounded-lg border border-border bg-card p-5 shadow-card"
+            >
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary mb-4">
+                {group.category}
+              </p>
+              <ul className="flex flex-wrap gap-1.5">
+                {group.items.map((skill) => (
+                  <li
+                    key={skill}
+                    className={cn(
+                      "font-mono text-xs px-2.5 py-1 rounded",
+                      "border border-border bg-background/60 text-foreground/85",
+                      "hover:border-primary/50 hover:text-primary transition-colors",
+                    )}
+                  >
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default Skills;

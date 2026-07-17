@@ -9,12 +9,16 @@ import Experience from "@/components/portfolio/Experience";
 import Writing from "@/components/portfolio/Writing";
 import Contact from "@/components/portfolio/Contact";
 import Footer from "@/components/portfolio/Footer";
+import SkipLink from "@/components/skip-link";
+import CursorGlow from "@/components/cursor-glow";
 
-const Index = () => {
-  return (
-    <div className="min-h-screen bg-background text-foreground">
+const Index = () => (
+  <div className="min-h-screen text-foreground">
+    <CursorGlow />
+    <div className="cursor-glow-content">
+      <SkipLink />
       <Navbar />
-      <main>
+      <main id="main">
         <Hero />
         <About />
         <Differentiators />
@@ -27,7 +31,7 @@ const Index = () => {
       </main>
       <Footer />
     </div>
-  );
-};
+  </div>
+);
 
 export default Index;

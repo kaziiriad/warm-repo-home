@@ -2,15 +2,58 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Sultan Mahmud - Backend Engineer | DevOps | Distributed Systems</title>
-    <meta name="description" content="Backend Engineer specializing in distributed systems and Kubernetes. Built ML-enhanced K8s autoscaler (60% cost reduction), production systems serving 5,000+ users. Seeking backend/DevOps roles." />
-    <meta name="keywords" content="Backend Engineer, DevOps, Kubernetes, AWS, Python, Go, Distributed Systems, FastAPI, Django, Infrastructure Automation" />
+
+    <title>Sultan Mahmud — Backend & DevOps/Platform Engineer</title>
+    <meta
+      name="description"
+      content="Backend & DevOps/Platform Engineer designing distributed systems end-to-end — Kubernetes, AWS, polyglot microservices. Open to worldwide remote."
+    />
+    <meta
+      name="keywords"
+      content="Backend Engineer, DevOps, Platform Engineer, Kubernetes, AWS, Distributed Systems, Python, Go, FastAPI, Django, Pulumi, Observability"
+    />
     <meta name="author" content="Sultan Mahmud" />
-    <meta property="og:title" content="Sultan Mahmud — Backend Engineer" />
-    <meta property="og:description" content="Building production-grade distributed systems with automated AWS deployments." />
+
     <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sultan Mahmud — Backend & DevOps/Platform Engineer" />
+    <meta
+      property="og:description"
+      content="Designing distributed systems end-to-end and automating the infrastructure that runs them."
+    />
+    <meta property="og:url" content="https://kaziiriad.github.io/" />
+    <meta property="og:site_name" content="Sultan Mahmud — Portfolio" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Sultan Mahmud — Backend & DevOps/Platform Engineer" />
+    <meta
+      name="twitter:description"
+      content="Designing distributed systems end-to-end and automating the infrastructure that runs them."
+    />
+
+    <link rel="canonical" href="https://kaziiriad.github.io/" />
+
+    <!-- Pre-paint theme: avoid flash by reading the saved preference before React mounts. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("warm-theme");
+          var theme = stored === "light" || stored === "dark" ? stored : "dark";
+          if (theme === "light") {
+            document.documentElement.classList.remove("dark");
+            document.documentElement.style.colorScheme = "light";
+          } else {
+            document.documentElement.classList.add("dark");
+            document.documentElement.style.colorScheme = "dark";
+          }
+        } catch (_) {}
+      })();
+    </script>
   </head>
 
   <body>
