@@ -111,9 +111,35 @@ const Experience = () => (
       />
 
       <div className="mx-auto max-w-3xl space-y-6">
-        {experience.map((entry, idx) => (
-          <ExperienceCard key={entry.slug} entry={entry} delay={idx * 0.05} />
-        ))}
+        {experience.map((entry, idx) => {
+          const prev = experience[idx - 1];
+          const dividerBefore =
+            prev &&
+            prev.kind !== entry.kind &&
+            entry.kind !== "work";
+
+          return (
+            <>
+              {dividerBefore && (
+                <div
+                  key={`divider-${entry.slug}`}
+                  className="relative flex items-center gap-4 py-2"
+                >
+                  <span className="h-px flex-1 bg-border" />
+                  <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+                    {entry.kind === "education" ? "Education" : "Training"}
+                  </span>
+                  <span className="h-px flex-1 bg-border" />
+                </div>
+              )}
+              <ExperienceCard
+                key={entry.slug}
+                entry={entry}
+                delay={idx * 0.05}
+              />
+            </>
+          );
+        })}
       </div>
     </div>
   </section>
