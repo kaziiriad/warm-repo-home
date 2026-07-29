@@ -20,30 +20,30 @@ type MetaRow = {
 };
 
 const metaRows: MetaRow[] = [
-  {
-    label: "timezone",
-    value: (
-      <>
-        GMT+6 · base 09:00–17:00
-        <span className="block text-muted-foreground">
-          flexible shift for cross-region overlap
-        </span>
-      </>
-    ),
-    icon: Clock,
-  },
-  {
-    label: "overlap",
-    value: (
-      <>
-        EU + UK — ~4h
-        <span className="block text-muted-foreground">
-          US — async-first; ~1–2h on overlap days
-        </span>
-      </>
-    ),
-    icon: ArrowUpRight,
-  },
+  // {
+  //   label: "timezone",
+  //   value: (
+  //     <>
+  //       GMT+6 · base 09:00–17:00
+  //       <span className="block text-muted-foreground">
+  //         flexible shift for cross-region overlap
+  //       </span>
+  //     </>
+  //   ),
+  //   icon: Clock,
+  // },
+  // {
+  //   label: "overlap",
+  //   value: (
+  //     <>
+  //       EU + UK — ~4h
+  //       <span className="block text-muted-foreground">
+  //         US — async-first; ~1–2h on overlap days
+  //       </span>
+  //     </>
+  //   ),
+  //   icon: ArrowUpRight,
+  // },
   {
     label: "comms",
     value: (
@@ -79,7 +79,7 @@ const Contact = () => (
         eyebrow="$ ssh sultan@remote"
         title="Looking for an engineer who can"
         highlight="own infra end-to-end?"
-        description="Worldwide remote · Available for Backend / DevOps / Platform roles · Long-term contracts and full-time engagements welcome."
+        description="Dhaka-based · Open to on-site, hybrid, and remote · Backend / DevOps roles."
       />
 
       <AnimatedSection className="mx-auto max-w-2xl">

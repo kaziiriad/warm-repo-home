@@ -90,10 +90,10 @@ const MobileNav = ({ items }: Props) => {
             </ul>
           </nav>
 
-          <p className="mt-10 font-mono text-xs text-muted-foreground">
+          {/* <p className="mt-10 font-mono text-xs text-muted-foreground">
             <span className="inline-block h-2 w-2 rounded-full bg-primary animate-blink mr-2" />
             available for worldwide remote
-          </p>
+          </p> */}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
