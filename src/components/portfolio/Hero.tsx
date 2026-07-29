@@ -36,10 +36,10 @@ const Hero = () => {
             transition={{ duration: 0.65 }}
             className="max-w-3xl"
           >
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-1.5 font-mono text-xs text-primary">
+            {/* <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-1.5 font-mono text-xs text-primary">
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" aria-hidden />
               {profile.status}
-            </div>
+            </div> */}
 
             <p className="text-mono-eyebrow mb-4">&gt;_ {heroEyebrow}</p>
 
@@ -117,7 +117,7 @@ const Hero = () => {
                 <dt className="text-xs uppercase tracking-wider text-muted-foreground">monitoring_stack</dt>
                 <dd className="mt-1 text-foreground">Prometheus · Grafana · Tempo · Loki</dd>
               </div>
-              <div>
+              {/* <div>
                 <dt className="text-xs uppercase tracking-wider text-muted-foreground">availability</dt>
                 <dd className="mt-1 flex items-center gap-2 text-foreground">
                   <Waypoints className="h-4 w-4 text-primary" aria-hidden />
@@ -134,7 +134,7 @@ const Hero = () => {
               <div>
                 <dt className="text-xs uppercase tracking-wider text-muted-foreground">overlap</dt>
                 <dd className="mt-1 text-foreground">EU + UK ~4h · US async</dd>
-              </div>
+              </div> */}
               <div>
                 <dt className="text-xs uppercase tracking-wider text-muted-foreground">ownership</dt>
                 <dd className="mt-1 flex items-center gap-2 text-foreground">

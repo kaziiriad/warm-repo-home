@@ -35,7 +35,7 @@ const About = () => {
           eyebrow="$ whoami"
           title="Backend engineer from"
           highlight={profile.location}
-          description="Solo architect and operator across 5 production-grade systems — IaC, deployment, observability, incident response. Targeting full-time Backend / DevOps / Platform roles on worldwide remote."
+          description="Solo architect and operator across 5 production-grade systems — IaC, deployment, observability, incident response. Dhaka-based, open to on-site, hybrid, and remote roles."
         />
 
         <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] items-start">
