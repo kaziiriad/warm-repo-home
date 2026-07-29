@@ -27,4 +27,9 @@ export const community = [
     detail: "Bengali-language tech videos.",
     href: "https://youtube.com/@itdarshonik",
   },
+  {
+    label: "Quora · Bengali",
+    detail: "Tech writing in Bengali — 200K+ readers, 200+ followers.",
+    href: "https://bn.quora.com/profile/Kazi-Sultan-Mahmud-Riad",
+  },
 ];
