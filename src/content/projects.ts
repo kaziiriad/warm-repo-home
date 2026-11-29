@@ -6,13 +6,11 @@ export const projects: Project[] = [
     title: "ElastiKube — ML-driven K3s autoscaler on AWS",
     status: "shipping",
     summary:
-      "Production-grade K3s autoscaler with a 4-layer architecture (flash-sale detector, time-aware thresholds, Prophet ML forecasting, and standard scale logic) coordinated through event-driven Lambdas and DynamoDB state. ~60% AWS cost reduction vs equivalent on-demand fleet.",
+      "Production-grade K3s autoscaler with a 4-layer architecture (flash-sale detector, time-aware thresholds, Prophet ML forecasting, and reactive HPA) coordinated through event-driven Lambdas and DynamoDB state. ~60% AWS cost reduction vs equivalent on-demand fleet.",
     highlights: [
-      "Multi-AZ round-robin worker placement with DynamoDB distributed locks and 200s scale-up timeout",
-      "Write-Ahead Log crash recovery · spot fallback to On-Demand",
-      "Pre-baked AMI cut bootstrap from ~91s to ~30s via Ansible bake_ami=true",
-      "Time-aware thresholds: peak 85%/60%, off-peak 60%/40% · 17 CloudWatch alarms",
-      "Prometheus-graceful degradation: scale-up still fires on pending pods",
+      "Multi-AZ round-robin worker placement with DynamoDB distributed locks and WAL crash recovery",
+      "Pre-baked AMI cut node bootstrap from ~91s to ~30s via Ansible bake_ami=true",
+      "Spot fallback to On-Demand · 17 CloudWatch alarms · graceful Prometheus degradation",
     ],
     stack: [
       "AWS Lambda",
@@ -24,7 +22,7 @@ export const projects: Project[] = [
       "CloudWatch",
       "Pulumi",
       "Ansible",
-      "Python 3.11",
+      "Python",
     ],
     links: { repo: "https://github.com/kaziiriad/elastikube" },
   },
@@ -33,13 +31,11 @@ export const projects: Project[] = [
     title: "Snipl — Scalable URL Shortener",
     status: "shipping",
     summary:
-      "Polyglot microservices with a Go Chi redirect service hitting P95 1.53ms / 99.82% cache hit / 1,000+ RPS — 2–7× faster than the Python baseline. 71 passing tests (Python + Go). Dual rate-limit (Nginx + Redis sliding-window).",
+      "Polyglot microservices with a Go Chi redirect service hitting P95 1.53ms / 99.82% cache hit / 1,000+ RPS — 2–7× faster than the Python baseline. 71 passing tests (Python + Go) and dual rate-limiting.",
     highlights: [
-      "Go redirect: ~0.9ms cache hit / ~1ms cache miss / sub-1ms cached redirects",
-      "Asynq alt to Celery · built-in cron scheduler · 10k keys/batch in ~1s",
-      "PostgreSQL FOR UPDATE SKIP LOCKED · PGBouncer cut ~53% of DB connections · circuit-breaker on MongoDB",
-      "Full OTel → Tempo + Loki + Grafana observability",
-      "Case study: centralising pooling in PGBouncer with SQLAlchemy NullPool",
+      "Go redirect path: ~0.9ms cache hit / sub-1ms cached redirects · Asynq workers (10k keys/batch in ~1s)",
+      "PostgreSQL FOR UPDATE SKIP LOCKED · PgBouncer cut ~53% of DB connections",
+      "Full OpenTelemetry → Tempo + Loki + Grafana observability",
     ],
     stack: [
       "Go",
@@ -52,29 +48,97 @@ export const projects: Project[] = [
       "MongoDB",
       "PgBouncer",
       "OpenTelemetry",
-      "Tempo",
-      "Loki",
       "Grafana",
       "Pulumi",
     ],
     links: { repo: "https://github.com/kaziiriad/url-shortener-scalable" },
   },
   {
-    slug: "ndis-crm",
-    title: "NDIS CRM (private)",
+    slug: "compliance-lms-gateway",
+    title: "Enterprise LMS & Edge Media Gateway",
     status: "private",
     summary:
-      "Solo contractor building a CRM for an Australian NDIS provider — participant onboarding, plan/funding tracking, staff roster, timesheets, e-signature, PDF generation. Private client work; details withheld by request.",
+      "Full-stack compliance LMS with dynamic rule-based course assignments, idempotent certification, and a custom Nginx njs + Cloudflare R2 gateway serving 130+ SCORM packages (~20+ GB) without origin bottlenecks.",
+    highlights: [
+      "Cut backend calls from ~400 to 1 per SCORM launch via HMAC-signed short-lived grant cookies",
+      "Offloaded 90%+ of package bytes directly to R2 using windowed SigV4 presigned 302 redirects + local cache",
+      "Automated staging verification and approval-gated production releases via GitHub Actions + Dokploy",
+    ],
     stack: [
-      "Django 5.2",
-      "Django REST Framework",
-      "SQLite → PostgreSQL",
-      "Vite",
+      "Django 5",
+      "DRF",
+      "PostgreSQL",
+      "Redis",
+      "React 19",
+      "TanStack Start",
+      "Nginx njs",
+      "Cloudflare R2",
+      "GitHub Actions",
+    ],
+  },
+  {
+    slug: "ai-assistant-sidecar",
+    title: "Async AI Assistant Sidecar",
+    status: "private",
+    summary:
+      "Containerized Python 3.13 / FastAPI LLM orchestration microservice running alongside a production monolith, sharing auth/RBAC safely while isolating AI execution, streaming, and compliance controls.",
+    highlights: [
+      "Provider-agnostic Anthropic/OpenAI adapters, SSE streaming with heartbeats, and read-only cross-runtime session bridge",
+      "PII/credential redaction, prompt-injection guards, cost caps/kill-switches, and immutable audit logging",
+      "Cloud storage PDF + OCR extraction (PyMuPDF/Tesseract) with Prometheus metrics and isolated pytest suites",
+    ],
+    stack: [
+      "Python 3.13",
+      "FastAPI",
+      "SQLAlchemy Async",
+      "SSE",
+      "Anthropic / OpenAI",
+      "Prometheus",
+      "Docker",
+      "MySQL",
+    ],
+  },
+  {
+    slug: "monolith-modernization",
+    title: "Monolith Modernization & Headless API",
+    status: "private",
+    summary:
+      "Incremental strangler-fig modernization of a 300+ table, 400+ file PHP 8.5 / MySQL production monolith into a layered, headless-ready platform without halting active operations.",
+    highlights: [
+      "Collapsed 160+ legacy public entry scripts into a single front-controller + middleware pipeline (200+ routes)",
+      "Isolated all SQL into 50+ typed repositories and retired runtime DDL via versioned migrations + schema snapshots",
+      "Enforced architectural boundaries with automated fitness probes, parity test harnesses, and per-request RBAC memoization",
+    ],
+    stack: [
+      "PHP 8.5",
+      "MySQL",
+      "Docker",
+      "REST /api/v1",
+      "RBAC",
+      "Parity Harness",
+      "Dokploy",
+    ],
+  },
+  {
+    slug: "spa-migration",
+    title: "Headless SPA Frontend Migration",
+    status: "private",
+    summary:
+      "Contract-driven strangler migration from legacy server-rendered templates into a modular, feature-sliced React + TypeScript SPA with external token-authenticated portals.",
+    highlights: [
+      "Typed API client with standardized response envelopes, automatic CSRF injection, and 403 token-rotation retry",
+      "Modular workspaces spanning dashboards, multi-tab records, dynamic form builders, rosters, and RBAC matrices",
+      "Batch-gated delivery verified by ESLint, tsc --noEmit, Vitest route/unit tests, and production builds",
+    ],
+    stack: [
       "React 18",
       "TypeScript",
+      "Vite",
       "Tailwind",
       "shadcn/ui",
+      "Radix",
       "TanStack Query",
+      "Vitest",
     ],
   },
   {
@@ -82,10 +146,10 @@ export const projects: Project[] = [
     title: "StreamBuddy — DASH video streaming",
     status: "shipping",
     summary:
-      "Django REST + Celery pipeline transcoding 480p → 4K DASH with 60–80% size reduction at 85–90% quality retention. Up to 10GB uploads, tiered throttling (anon 100/day · auth 1000/day · upload 10/day · stream 1000/hr).",
+      "Django REST + Celery pipeline transcoding 480p → 4K DASH with 60–80% size reduction at 85–90% quality retention. Up to 10GB uploads and tiered throttling.",
     highlights: [
       "End-to-end CI/CD: GitHub Actions → Pulumi → Ansible",
-      "AWS S3 delivery with Nginx X-Accel-Redirect-style access",
+      "AWS S3 delivery with token-secured Nginx X-Accel-Redirect access",
     ],
     stack: [
       "Django REST",
@@ -104,11 +168,10 @@ export const projects: Project[] = [
     title: "Notification System",
     status: "shipping",
     summary:
-      "Multi-channel async microservice for email / SMS / push via SendGrid, Twilio, FCM. Direct pika consumer (no Celery), idempotent worker, exponential backoff (1s / 2s / 4s).",
+      "Multi-channel async microservice for email / SMS / push via SendGrid, Twilio, and FCM. Direct pika consumer (no Celery), idempotent worker, and exponential backoff (1s / 2s / 4s).",
     highlights: [
       "JWT scoped service-to-service auth",
-      "Redis token-bucket rate limiting (100 req/min + 20 burst)",
-      "30s cache-aside",
+      "Redis token-bucket rate limiting (100 req/min + 20 burst) + 30s cache-aside",
     ],
     stack: [
       "FastAPI",
@@ -128,7 +191,7 @@ export const projects: Project[] = [
     title: "Distributed Job Queue 2.0",
     status: "shipping",
     summary:
-      "Four-service split (API · Worker · Monitor · Redis) with priority queues, dependency DAG, auto-scaling by load-per-worker via Docker Swarm, dead-letter queue, and a real-time web dashboard. Interactive stress harness (light / medium / heavy / dependency / priority / custom).",
+      "Four-service split (API · Worker · Monitor · Redis) with priority queues, dependency DAG, load-based autoscaling via Docker Swarm, dead-letter queue, interactive stress harness, and real-time dashboard.",
     stack: ["FastAPI", "Redis", "Docker Swarm", "Jinja2"],
     links: { repo: "https://github.com/kaziiriad/job-queue-system-2.0" },
   },
@@ -137,7 +200,7 @@ export const projects: Project[] = [
     title: "HA Todo Application",
     status: "shipping",
     summary:
-      "PostgreSQL replication with automated backup/recovery, Redis Sentinel for HA caching, Nginx LB, full Pulumi IaC across two AZs.",
+      "Multi-AZ AWS architecture featuring PostgreSQL replication with automated backup/recovery, Redis Sentinel for HA caching, Nginx load balancing, and full Pulumi IaC across two AZs.",
     stack: ["FastAPI", "PostgreSQL", "Redis Sentinel", "Nginx", "Pulumi", "AWS"],
     links: { repo: "https://github.com/kaziiriad/todo_application" },
   },
@@ -163,10 +226,10 @@ export const projects: Project[] = [
   },
   {
     slug: "tesserakt",
-    title: "TesseraKt — managed Kubernetes SaaS (coming soon)",
+    title: "TesseraKt — Managed Kubernetes SaaS",
     status: "building",
     summary:
-      "Managed Kubernetes SaaS in Go + Python. Cluster lifecycle automation (provision, upgrade, observability bootstrap) in progress. Repo landing under kaziiriad/ shortly.",
+      "Managed Kubernetes SaaS prototype in Go + Python focusing on cluster lifecycle automation — provisioning, upgrades, and automated observability bootstrap.",
     stack: ["Go", "Python", "Kubernetes", "Cluster API"],
   },
 ];

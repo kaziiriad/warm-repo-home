@@ -79,7 +79,7 @@ const Contact = () => (
         eyebrow="$ ssh sultan@remote"
         title="Looking for an engineer who can"
         highlight="own infra end-to-end?"
-        description="Dhaka-based · Open to on-site, hybrid, and remote · Backend / DevOps roles."
+        description="Dhaka-based · Open to on-site, hybrid, and remote · Backend / Platform / DevOps roles."
       />
 
       <AnimatedSection className="mx-auto max-w-2xl">

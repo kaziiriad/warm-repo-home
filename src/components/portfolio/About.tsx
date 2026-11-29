@@ -10,10 +10,10 @@ const featured = projects
   .slice(0, 4);
 
 const cards = [
-  { icon: Container, title: "ElastiKube", detail: "4-layer K3s autoscaler · ~60% cost cut" },
-  { icon: Network, title: "Snipl", detail: "Polyglot stack · 71 tests · sub-1ms Go redirects" },
-  { icon: Workflow, title: "Production systems", detail: "CI/CD + IaC + multi-AZ AWS" },
-  { icon: Database, title: "Infrastructure", detail: "Pulumi · Ansible · Observability" },
+  { icon: Workflow, title: "Monolith Modernization", detail: "300+ tables · 50+ repos · parity gates" },
+  { icon: Network, title: "Async AI Sidecar", detail: "FastAPI · SSE · PII redaction · audit logs" },
+  { icon: Database, title: "Edge LMS Gateway", detail: "Nginx njs + R2 · 400→1 calls · 90%+ offload" },
+  { icon: Container, title: "ElastiKube & Snipl", detail: "60% AWS cost cut · 1.53ms Go P95" },
 ];
 
 const About = () => {
@@ -33,9 +33,9 @@ const About = () => {
         <SectionHeading
           id="about-heading"
           eyebrow="$ whoami"
-          title="Backend engineer from"
+          title="Platform engineer from"
           highlight={profile.location}
-          description="Solo architect and operator across 5 production-grade systems — IaC, deployment, observability, incident response. Dhaka-based, open to on-site, hybrid, and remote roles."
+          description="Architecting and operating production systems end-to-end — from legacy monolith modernization, async AI sidecars, and edge media gateways to multi-AZ AWS infrastructure. Dhaka-based, open to on-site, hybrid, and remote roles."
         />
 
         <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] items-start">

@@ -4,26 +4,33 @@ export const site: SiteMeta = {
   name: "Sultan Mahmud — Portfolio",
   url: "https://kaziiriad.github.io",
   description:
-    "Backend & DevOps Engineer — distributed systems, Kubernetes, AWS, polyglot microservices.",
+    "Backend, Platform & DevOps Engineer — distributed systems, legacy modernization, async AI services, Kubernetes, and AWS.",
 };
 
 export const profile: Profile = {
   name: "Sultan Mahmud",
   shortName: "SM",
-  role: "Backend & DevOps Engineer",
+  role: "Backend, Platform & DevOps Engineer",
   tagline:
-    "I design backend systems end-to-end — and I automate the infrastructure that runs them.",
+    "I architect resilient backend systems, modernize production platforms, and automate the infrastructure that runs them.",
   location: "Dhaka, Bangladesh",
-  status: "Dhaka-based · Open to on-site, hybrid, and remote · Backend / DevOps",
+  status: "Dhaka-based · Open to on-site, hybrid, and remote · Backend / Platform / DevOps",
   knowsAbout: [
     "Distributed Systems",
+    "Legacy Modernization",
+    "AI Sidecar Architecture",
     "Kubernetes",
     "AWS",
+    "Cloudflare R2",
+    "Nginx njs",
     "Python",
     "Go",
+    "PHP",
+    "TypeScript",
     "FastAPI",
     "Django",
     "PostgreSQL",
+    "MySQL",
     "Redis",
     "Infrastructure as Code",
     "Observability",

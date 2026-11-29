@@ -3,41 +3,74 @@ import type { SkillGroup } from "@/lib/types";
 export const skills: SkillGroup[] = [
   {
     category: "Languages",
-    items: ["Python", "Go", "TypeScript", "SQL", "Bash"],
+    items: ["Python", "Go", "TypeScript", "PHP 8.5", "SQL", "Bash"],
   },
   {
     category: "Backend",
-    items: ["FastAPI", "Django", "Django REST", "Gin", "Chi", "Asynq", "Celery"],
-  },
-  {
-    category: "Frontend",
-    items: ["React", "Vite", "Tailwind", "shadcn/ui", "TanStack Query", "Radix"],
-  },
-  {
-    category: "Data",
-    items: ["PostgreSQL", "Redis", "MongoDB", "RabbitMQ", "PgBouncer"],
-  },
-  {
-    category: "Cloud & Infra",
     items: [
-      "AWS EC2",
-      "Lambda",
-      "VPC",
-      "EventBridge",
-      "S3",
-      "CloudWatch",
-      "IAM",
-      "K3s / Kubernetes",
-      "Docker",
-      "Nginx",
+      "FastAPI",
+      "Django",
+      "Django REST",
+      "SQLAlchemy Async",
+      "Gin",
+      "Chi",
+      "Celery",
+      "Asynq",
+      "SSE",
     ],
   },
   {
-    category: "IaC & Automation",
-    items: ["Pulumi", "Terraform", "Ansible", "GitHub Actions", "Docker Swarm"],
+    category: "Frontend",
+    items: [
+      "React",
+      "TanStack Start",
+      "TanStack Query",
+      "Vite",
+      "Tailwind",
+      "shadcn/ui",
+      "Radix",
+    ],
   },
   {
-    category: "Observability",
+    category: "Data & Messaging",
+    items: ["PostgreSQL", "MySQL", "Redis", "MongoDB", "RabbitMQ", "PgBouncer"],
+  },
+  {
+    category: "AI & Security",
+    items: [
+      "Anthropic / OpenAI",
+      "Tool Orchestration",
+      "PII Redaction",
+      "Prompt Guards",
+      "OCR",
+      "RBAC",
+      "HMAC / SigV4",
+    ],
+  },
+  {
+    category: "Cloud & Edge",
+    items: [
+      "AWS EC2 · Lambda · VPC",
+      "S3 · EventBridge",
+      "Cloudflare R2",
+      "K3s / Kubernetes",
+      "Nginx (njs)",
+      "Docker",
+    ],
+  },
+  {
+    category: "IaC & Delivery",
+    items: [
+      "Pulumi",
+      "Terraform",
+      "Ansible",
+      "GitHub Actions",
+      "Dokploy",
+      "Docker Swarm",
+    ],
+  },
+  {
+    category: "Observability & Design",
     items: [
       "OpenTelemetry",
       "Grafana",
@@ -45,10 +78,8 @@ export const skills: SkillGroup[] = [
       "Loki",
       "Prometheus",
       "CloudWatch",
+      "Strangler-Fig",
+      "Contract-First APIs",
     ],
-  },
-  {
-    category: "Practices",
-    items: ["Microservices", "Distributed Systems", "Blue/Green", "Fault Tolerance"],
   },
 ];

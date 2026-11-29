@@ -27,11 +27,13 @@ describe("Projects section", () => {
     expect(link).toHaveAttribute("href", elastikube!.links!.repo);
   });
 
-  it("does not render a repo link for the private NDIS project", () => {
+  it("does not render a repo link for private projects", () => {
     render(wrap(<Projects />));
-    const priv = projects.find((p) => p.status === "private");
-    expect(priv).toBeDefined();
-    const label = `Open ${priv!.title} on GitHub`;
-    expect(screen.queryByLabelText(label)).toBeNull();
+    const privates = projects.filter((p) => p.status === "private");
+    expect(privates.length).toBeGreaterThan(0);
+    for (const priv of privates) {
+      const label = `Open ${priv.title} on GitHub`;
+      expect(screen.queryByLabelText(label)).toBeNull();
+    }
   });
 });

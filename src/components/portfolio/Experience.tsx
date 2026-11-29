@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Briefcase, GraduationCap, School } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -48,8 +49,9 @@ const ExperienceCard = ({
               <div>
                 <h3 className="text-lg font-semibold text-foreground">{entry.role}</h3>
                 <p className="text-sm text-muted-foreground">
-                  {entry.company} · {entry.location}
-                  {entry.remote ? " · Remote" : ""}
+                  {[entry.company, entry.location, entry.remote ? "Remote" : null]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </p>
               </div>
             </div>
@@ -102,13 +104,13 @@ const Experience = () => (
     className="py-24 bg-section-alt"
   >
     <div className="section-container">
-      <SectionHeading
-        id="experience-heading"
-        eyebrow="$ cat ./resume.log"
-        title="Experience &"
-        highlight="education."
-        description="Solo contractor, independent product builder, and formal training — in chronological order."
-      />
+        <SectionHeading
+          id="experience-heading"
+          eyebrow="$ cat ./resume.log"
+          title="Experience &"
+          highlight="education."
+          description="Platform modernization, independent cloud architecture, and formal training — in chronological order."
+        />
 
       <div className="mx-auto max-w-3xl space-y-6">
         {experience.map((entry, idx) => {
@@ -119,12 +121,9 @@ const Experience = () => (
             entry.kind !== "work";
 
           return (
-            <>
+            <Fragment key={entry.slug}>
               {dividerBefore && (
-                <div
-                  key={`divider-${entry.slug}`}
-                  className="relative flex items-center gap-4 py-2"
-                >
+                <div className="relative flex items-center gap-4 py-2">
                   <span className="h-px flex-1 bg-border" />
                   <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
                     {entry.kind === "education" ? "Education" : "Training"}
@@ -133,11 +132,10 @@ const Experience = () => (
                 </div>
               )}
               <ExperienceCard
-                key={entry.slug}
                 entry={entry}
                 delay={idx * 0.05}
               />
-            </>
+            </Fragment>
           );
         })}
       </div>

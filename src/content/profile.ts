@@ -1,4 +1,4 @@
-export const heroEyebrow = "backend · devops · distributed systems";
+export const heroEyebrow = "backend · platform · devops · ai systems";
 
 export const heroSummary =
-  "Backend engineer specialising in distributed systems and Kubernetes infrastructure. Shipped 5 production-grade systems across multi-AZ AWS with full IaC and observability — from an ML-driven K3s autoscaler to sub-millisecond Go microservices.";
+  "Backend, platform, and DevOps engineer modernizing regulated multi-service production systems — from strangler-fig monolith refactors, async FastAPI AI sidecars, and Nginx njs + R2 edge gateways to multi-AZ AWS infrastructure and sub-millisecond Go microservices.";

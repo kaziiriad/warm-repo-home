@@ -1,8 +1,8 @@
 import {
+  Bot,
   GitBranch,
+  Layers,
   Layout,
-  Network,
-  PenTool,
   Server,
   Zap,
 } from "lucide-react";
@@ -11,34 +11,34 @@ import SectionHeading from "@/components/section-heading";
 
 const items = [
   {
-    icon: Server,
-    title: "Infrastructure as Code",
-    desc: "Multi-AZ AWS with Pulumi + Ansible — automated, reproducible, rollback-safe.",
+    icon: Layers,
+    title: "Legacy modernization",
+    desc: "Incremental strangler-fig refactors gated by automated SQL/DDL boundary probes and parity harnesses.",
+  },
+  {
+    icon: Bot,
+    title: "Production AI services",
+    desc: "Async FastAPI LLM sidecars with SSE streaming, PII redaction, prompt guards, cost caps, and audit logs.",
   },
   {
     icon: Zap,
-    title: "Performance engineering",
-    desc: "Sub-millisecond Go services, 1,000+ RPS, 99.82% cache hit in production.",
+    title: "Edge & performance",
+    desc: "Sub-millisecond Go services (1.53ms P95) and Nginx njs + R2 gateways offloading 90%+ of media bandwidth.",
+  },
+  {
+    icon: Server,
+    title: "Infrastructure as Code",
+    desc: "Multi-AZ AWS with Pulumi + Ansible — automated, reproducible, and rollback-safe.",
   },
   {
     icon: GitBranch,
-    title: "DevOps automation",
-    desc: "CI/CD + containerization + orchestration. Commit-to-production pipelines.",
-  },
-  {
-    icon: Network,
-    title: "Distributed systems",
-    desc: "Fault-tolerant architectures with autoscaling, load balancing, and HA.",
-  },
-  {
-    icon: PenTool,
-    title: "Technical writing",
-    desc: "Published articles explaining complex architectures in plain language.",
+    title: "DevOps & release gates",
+    desc: "Containerized CI/CD pipelines with automated staging verification and approval-gated production deploys.",
   },
   {
     icon: Layout,
-    title: "Production frontend",
-    desc: "React 18 + Vite + shadcn/ui on Cloudflare Pages — accessible, fast, observable.",
+    title: "Contract-first full-stack",
+    desc: "Typed React + TanStack SPAs backed by versioned REST contracts, CSRF rotation, and strict CI checks.",
   },
 ];
 

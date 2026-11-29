@@ -12,7 +12,7 @@ export const stats: TelemetryStat[] = [
   {
     label: "AWS cost reduction",
     value: "60%",
-    context: "ML-driven K3s autoscaling",
+    context: "4-layer ML-driven K3s autoscaling",
     verified: true,
   },
   {
@@ -22,33 +22,33 @@ export const stats: TelemetryStat[] = [
     verified: true,
   },
   {
+    label: "SCORM launch calls",
+    value: "400 → 1",
+    context: "Nginx njs + Cloudflare R2 gateway",
+    verified: true,
+  },
+  {
+    label: "Media offloaded",
+    value: "90%+",
+    context: "20+ GB SCORM assets direct from R2",
+    verified: true,
+  },
+  {
+    label: "Monolith modernized",
+    value: "300+",
+    context: "tables · 200+ routes · 50+ typed repos",
+    verified: true,
+  },
+  {
     label: "DASH size reduction",
     value: "60–80%",
-    context: "480p → 4K transcoding",
-    verified: true,
-  },
-  {
-    label: "Workflow automation",
-    value: "40%",
-    context: "Cooking Station admin tooling",
-    verified: true,
-  },
-  {
-    label: "CloudWatch alarms",
-    value: "17",
-    context: "ElastiKube observability",
-    verified: true,
-  },
-  {
-    label: "Autoscaling layers",
-    value: "4",
-    context: "time-aware · flash-sale · Prophet ML · HPA",
+    context: "480p → 4K transcoding (StreamBuddy)",
     verified: true,
   },
   {
     label: "Production systems",
-    value: "5",
-    context: "messaging · streaming · infra · CRM · queue",
+    value: "9+",
+    context: "monolith · AI sidecar · LMS · AWS · K8s",
     verified: true,
   },
 ];

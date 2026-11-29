@@ -107,11 +107,11 @@ const Hero = () => {
             <dl className="mt-5 space-y-4 font-mono text-sm">
               <div>
                 <dt className="text-xs uppercase tracking-wider text-muted-foreground">role</dt>
-                <dd className="mt-1 text-foreground">Backend · DevOps · Platform</dd>
+                <dd className="mt-1 text-foreground">Backend · Platform · DevOps</dd>
               </div>
               <div>
                 <dt className="text-xs uppercase tracking-wider text-muted-foreground">current_focus</dt>
-                <dd className="mt-1 text-primary">ElastiKube + TesseraKt</dd>
+                <dd className="mt-1 text-primary">Modernization · AI Sidecar · Edge LMS</dd>
               </div>
               <div>
                 <dt className="text-xs uppercase tracking-wider text-muted-foreground">monitoring_stack</dt>
