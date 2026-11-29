@@ -11,7 +11,7 @@ const featured = projects
 
 const cards = [
   { icon: Workflow, title: "Monolith Modernization", detail: "300+ tables · 50+ repos · parity gates" },
-  { icon: Network, title: "Async AI Sidecar", detail: "FastAPI · SSE · PII redaction · audit logs" },
+  { icon: Network, title: "AI Orchestration", detail: "FastAPI · SSE · tool calling · PII redaction · OCR" },
   { icon: Database, title: "Edge LMS Gateway", detail: "Nginx njs + R2 · 400→1 calls · 90%+ offload" },
   { icon: Container, title: "ElastiKube & Snipl", detail: "60% AWS cost cut · 1.53ms Go P95" },
 ];
@@ -35,7 +35,7 @@ const About = () => {
           eyebrow="$ whoami"
           title="Platform engineer from"
           highlight={profile.location}
-          description="Architecting and operating production systems end-to-end — from legacy monolith modernization, async AI sidecars, and edge media gateways to multi-AZ AWS infrastructure. Dhaka-based, open to on-site, hybrid, and remote roles."
+          description="Architecting and operating production systems end-to-end — from legacy monolith modernization, async AI orchestration services, and edge media gateways to multi-AZ AWS infrastructure. Dhaka-based, open to on-site, hybrid, and remote roles."
         />
 
         <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] items-start">

@@ -48,7 +48,7 @@ export const stats: TelemetryStat[] = [
   {
     label: "Production systems",
     value: "9+",
-    context: "monolith · AI sidecar · LMS · AWS · K8s",
+    context: "monolith · AI systems · LMS · AWS · K8s",
     verified: true,
   },
 ];

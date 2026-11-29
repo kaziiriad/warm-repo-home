@@ -77,15 +77,15 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "ai-assistant-sidecar",
-    title: "Async AI Assistant Sidecar",
+    slug: "ai-orchestration-service",
+    title: "Async AI Orchestration Service",
     status: "private",
     summary:
-      "Containerized Python 3.13 / FastAPI LLM orchestration microservice running alongside a production monolith, sharing auth/RBAC safely while isolating AI execution, streaming, and compliance controls.",
+      "Containerized Python 3.13 / FastAPI LLM orchestration microservice sharing core auth/RBAC safely while isolating AI execution, tool calling, document ingestion, streaming, and compliance controls.",
     highlights: [
-      "Provider-agnostic Anthropic/OpenAI adapters, SSE streaming with heartbeats, and read-only cross-runtime session bridge",
+      "Provider-agnostic Anthropic/OpenAI adapters, SSE streaming with heartbeats, tool calling, and cross-runtime RBAC session bridge",
       "PII/credential redaction, prompt-injection guards, cost caps/kill-switches, and immutable audit logging",
-      "Cloud storage PDF + OCR extraction (PyMuPDF/Tesseract) with Prometheus metrics and isolated pytest suites",
+      "Cloud storage PDF + OCR document ingestion (PyMuPDF/Tesseract) with Prometheus metrics and isolated pytest suites",
     ],
     stack: [
       "Python 3.13",

@@ -18,7 +18,7 @@ const items = [
   {
     icon: Bot,
     title: "Production AI services",
-    desc: "Async FastAPI LLM sidecars with SSE streaming, PII redaction, prompt guards, cost caps, and audit logs.",
+    desc: "Async FastAPI LLM orchestration services with SSE streaming, tool calling, PII redaction, prompt guards, and audit logs.",
   },
   {
     icon: Zap,

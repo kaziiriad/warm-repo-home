@@ -111,7 +111,7 @@ const Hero = () => {
               </div>
               <div>
                 <dt className="text-xs uppercase tracking-wider text-muted-foreground">current_focus</dt>
-                <dd className="mt-1 text-primary">Modernization · AI Sidecar · Edge LMS</dd>
+                <dd className="mt-1 text-primary">Modernization · AI Systems · Edge LMS</dd>
               </div>
               <div>
                 <dt className="text-xs uppercase tracking-wider text-muted-foreground">monitoring_stack</dt>

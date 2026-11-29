@@ -18,7 +18,7 @@ export const profile: Profile = {
   knowsAbout: [
     "Distributed Systems",
     "Legacy Modernization",
-    "AI Sidecar Architecture",
+    "AI Systems & LLM Orchestration",
     "Kubernetes",
     "AWS",
     "Cloudflare R2",

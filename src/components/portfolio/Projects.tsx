@@ -134,7 +134,7 @@ const Projects = () => (
         eyebrow="$ ls ./projects"
         title="Featured"
         highlight="systems."
-        description="Production systems across legacy modernization, AI sidecars, edge media delivery, cloud infrastructure, and distributed microservices."
+        description="Production systems across legacy modernization, AI orchestration, edge media delivery, cloud infrastructure, and distributed microservices."
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
